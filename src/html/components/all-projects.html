@@ -1,44 +1,50 @@
 <section class="projects">
   <div class="projects__container">
-    <div class="projects__list" id="projects-list">
-    </div>
+    <div class="projects__list" id="projects-list"></div>
+    <button class="projects__btn" id="projects-more" type="button" hidden>
+      Показати ще
+    </button>
   </div>
 </section>
+
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('projects-list');
-    if (!container) return;
+    const moreButton = document.getElementById('projects-more');
+    if (!container || !moreButton) return;
+
+    const pageSize = 5;
+    let projects = [];
+    let visibleCount = 0;
+
     const placeholderImage =
       'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+
     const imageObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
+
         const img = entry.target;
         const realSrc = img.dataset.src;
+
         if (realSrc) {
           img.src = realSrc;
           img.removeAttribute('data-src');
           img.classList.remove('lazy');
         }
+
         observer.unobserve(img);
       });
     });
-    fetch('./data/projects.json')
-      .then(res => {
-        if (!res.ok) {
-          throw new Error(`HTTP error: ${res.status}`);
-        }
-        return res.json();
-      })
-      .then(projects => {
-        projects.sort((a, b) =>
-          new Date(b.date) - new Date(a.date)
-        );
-        projects.forEach(project => {
-          const article = document.createElement('article');
-          article.className = 'project';
-          article.innerHTML = `
-          <a target="_blank"
+
+    const renderNextProjects = () => {
+      const nextProjects = projects.slice(visibleCount, visibleCount + pageSize);
+
+      nextProjects.forEach(project => {
+        const article = document.createElement('article');
+        article.className = 'project';
+        article.innerHTML = `
+          <a target="_blank" rel="noopener noreferrer"
              href="${project.url}"
              class="project__image">
             <img
@@ -51,44 +57,48 @@
           </a>
           <div class="project__content">
             <h3 class="project__title">
-              <span class="project__icon">
-                ${project.icon}
-              </span>
-              <a target="_blank" href="${project.url}">
+              <span class="project__icon">${project.icon}</span>
+              <a target="_blank" rel="noopener noreferrer" href="${project.url}">
                 ${project.title}
               </a>
             </h3>
             <div class="project__meta">
               <span class="project__date">
-                ${new Date(project.date).toLocaleDateString(
-            'uk-UA',
-            {
-              year: 'numeric',
-              month: 'short',
-              day: '2-digit'
-            }
-          )}
+                ${new Date(project.date).toLocaleDateString('uk-UA', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: '2-digit'
+                })}
               </span>
               <span class="project__category">
                 • ${project.stack.join(', ')}
               </span>
             </div>
-            <p class="project__description">
-              ${project.description}
-            </p>
+            <p class="project__description">${project.description}</p>
           </div>
         `;
-          container.appendChild(article);
-        });
-        document
-          .querySelectorAll('#projects-list img.lazy')
-          .forEach(img => imageObserver.observe(img));
+
+        container.appendChild(article);
+        article.querySelectorAll('img.lazy').forEach(img => imageObserver.observe(img));
+      });
+
+      visibleCount += nextProjects.length;
+      moreButton.hidden = visibleCount >= projects.length;
+    };
+
+    fetch('./data/projects.json')
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        projects = data.sort((a, b) => new Date(b.date) - new Date(a.date));
+        renderNextProjects();
       })
       .catch(err => {
-        console.error(
-          'Помилка завантаження проєктів:',
-          err
-        );
+        console.error('Помилка завантаження проєктів:', err);
       });
+
+    moreButton.addEventListener('click', renderNextProjects);
   });
 </script>
