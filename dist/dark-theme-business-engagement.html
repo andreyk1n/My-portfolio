@@ -126,123 +126,66 @@
     </div>
 
     <section class="posts">
-    <div class="posts__container">
-        <h2 class="posts__title">Нещодавні публікації</h2>
-        <div class="posts__list"></div>
-        <a href="blog.html" class="posts__more">Дивитись усі пости →</a>
-    </div>
+  <div class="posts__container">
+    <h2 class="posts__title">Нещодавні публікації</h2>
+    <div class="posts__list" id="recent-posts"></div>
+    <a href="blog.html" class="posts__more">Дивитись усі пости →</a>
+  </div>
 </section>
 
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const posts = [
-            {
-                title: "Як UX/UI-дизайн збільшує прибуток: покращуємо користувацький досвід для зростання бізнесу",
-                link: "ux-ui-design-boosts-profit.html",
-                icon: "🎨",
-                date: "12 квітня 2024",
-                time: "5 хв",
-                category: "Дизайн",
-                description: "Дізнайтеся, як правильний дизайн підвищує конверсію та впливає на дохід компанії."
-            },
-            {
-                title: "Швидкість сайту як конкурентна перевага: оптимізація CSS та JS для бізнесу",
-                link: "site-speed-optimization-profit.html",
-                icon: "⚡",
-                date: "31 березня 2024",
-                time: "7 хв",
-                category: "Оптимізація",
-                description: "Як зменшити час завантаження сторінок та покращити користувацький досвід."
-            },
-            {
-                title: "Ефективна організація стилів: яку методологію CSS обрати для масштабованого бізнес-проєкту?",
-                link: "css-methodology-scalable-business.html",
-                icon: "📌",
-                date: "28 березня 2024",
-                time: "5 хв",
-                category: "CSS",
-                description: "Огляд популярних методологій CSS, їхні переваги та недоліки для великих проєктів."
-            },
-            {
-                title: "Темна тема в бізнесі: як зробити стильний і зручний дизайн, що підвищує залученість користувачів",
-                link: "dark-theme-business-engagement.html",
-                icon: "🌙",
-                date: "27 березня 2024",
-                time: "3 хв",
-                category: "UI/UX",
-                description: "Чому темна тема стає трендом та як її реалізувати з користю для продукту."
-            },
-            {
-                title: "Доступний сайт – більше клієнтів: як ARIA, контрасти та семантика HTML впливають на бізнес",
-                link: "accessible-site-more-clients.html",
-                icon: "🔍",
-                date: "15 квітня 2024",
-                time: "6 хв",
-                category: "Доступність",
-                description: "Як веб-доступність допомагає залучити ширшу аудиторію, покращити SEO та підвищити конверсію."
-            },
-            {
-                title: "Кастомна WordPress-тема для бізнесу: чому унікальний дизайн та функціонал дають більше переваг, ніж готові шаблони",
-                link: "custom-wordpress-theme-vs-templates.html",
-                icon: "🎯",
-                date: "20 квітня 2024",
-                time: "7 хв",
-                category: "WordPress",
-                description: "Розбираємо, коли варто інвестувати в індивідуальну тему WordPress і які бізнес-завдання це вирішує."
-            },
-            {
-                title: "Як ШІ допомагає фронтенду: автогенерація компонентів, UI-патернів і здорового глузду",
-                link: "ai-in-frontend.html",
-                icon: "🤖",
-                date: "7 жовтня 2025",
-                time: "6 хв",
-                category: "AI",
-                description: "Як штучний інтелект допомагає фронтенд-розробникам: автоматизація рутини, оптимізація коду та пошук UI-рішень, щоб сфокусуватись на креативі та якості."
-            },
-            {
-                title: "Оптимізація продуктивності JavaScript: як уникнути 'важких' інтерфейсів",
-                link: "optimization-javascript.html",
-                icon: "⚡",
-                date: "4 жовтня 2025",
-                time: "7 хв",
-                category: "Оптимізація",
-                description: "Як оптимізувати JavaScript, щоб сайт працював швидко: розбираємо техніки lazy execution, code splitting і tree shaking, які допомагають уникнути 'важких' інтерфейсів і втрати користувачів."
-            }
-        ];
+  async function renderRecentPosts() {
+    const container = document.querySelector("#recent-posts");
 
-        const months = {
-            січня: 0, лютого: 1, березня: 2, квітня: 3, травня: 4, червня: 5,
-            липня: 6, серпня: 7, вересня: 8, жовтня: 9, листопада: 10, грудня: 11
-        };
-        function parseUADate(dateStr) {
-            const [day, monthName, year] = dateStr.split(" ");
-            const month = months[monthName.toLowerCase()];
-            return new Date(year, month, parseInt(day, 10));
-        }
-        const current = window.location.pathname.split("/").pop();
-        const filtered = posts.filter(post => post.link !== current);
-        const sorted = filtered.sort((a, b) => parseUADate(b.date) - parseUADate(a.date));
-        const recommended = sorted.slice(0, 3);
-        const container = document.querySelector(".posts__list");
+    try {
+      const response = await fetch("./data/posts.json");
 
-        recommended.forEach(post => {
-            const article = document.createElement("article");
-            article.classList.add("post");
-            article.innerHTML = `
-            <h3 class="post__title">
+      if (!response.ok) {
+        throw new Error(`Не вдалося завантажити posts.json: ${response.status}`);
+      }
+
+      const posts = await response.json();
+
+      const currentSlug = decodeURIComponent(
+        window.location.pathname.split("/").pop()
+      );
+
+      const recentPosts = posts
+        .filter((post) => {
+          const postSlug = decodeURIComponent(
+            post.url.split("/").pop().split("?")[0]
+          );
+
+          return postSlug !== currentSlug;
+        })
+        .sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO))
+        .slice(0, 3);
+
+      container.innerHTML = recentPosts
+        .map(
+          (post) => `
+            <article class="post">
+              <h3 class="post__title">
                 <span class="post__icon">${post.icon}</span>
-                <a href="${post.link}">${post.title}</a>
-            </h3>
-            <div class="post__meta">
+                <a href="${post.url}">${post.title}</a>
+              </h3>
+              <div class="post__meta">
                 <span class="post__date">${post.date}</span>
-                <span class="post__time">• ${post.time}</span>
+                <span class="post__time">• ${post.readTime}</span>
                 <span class="post__category">• ${post.category}</span>
-            </div>
-            <p class="post__description">${post.description}</p>
-        `;
-            container.appendChild(article);
-        });
-    });
+              </div>
+              <p class="post__description">${post.description}</p>
+            </article>
+          `
+        )
+        .join("");
+    } catch (error) {
+      console.error(error);
+      container.textContent = "Не вдалося завантажити публікації.";
+    }
+  }
+
+  renderRecentPosts();
 </script>
 </div>
 
