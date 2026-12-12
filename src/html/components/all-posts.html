@@ -1,45 +1,88 @@
 <section class="posts">
-  <div class="posts__container">
-    <div class="posts__list" id="posts-list"></div>
-  </div>
+    <div class="posts__container">
+        <div class="posts__filters" id="posts-filters"></div>
+        <div class="posts__list" id="posts-list"></div>
+    </div>
 </section>
 
 <script>
-  async function renderPosts() {
-    const container = document.querySelector("#posts-list");
+    async function renderPosts() {
+        const filtersContainer = document.querySelector("#posts-filters");
+        const postsContainer = document.querySelector("#posts-list");
 
-    try {
-      const response = await fetch("./data/posts.json");
+        try {
+            const response = await fetch("./data/posts.json");
 
-      if (!response.ok) {
-        throw new Error(`Не вдалося завантажити posts.json: ${response.status}`);
-      }
+            if (!response.ok) {
+                throw new Error(
+                    `Не вдалося завантажити posts.json: ${response.status}`
+                );
+            }
 
-      const posts = await response.json();
+            const posts = await response.json();
+            const categories = [...new Set(posts.map((post) => post.category))];
+            let activeCategory = "Усі";
 
-      container.innerHTML = posts
-        .map(
-          (post) => `
-            <article class="post">
-              <h3 class="post__title">
-                <span class="post__icon">${post.icon}</span>
-                <a href="${post.url}">${post.title}</a>
-              </h3>
-              <div class="post__meta">
-                <span class="post__date">${post.date}</span>
-                <span class="post__time">• ${post.readTime}</span>
-                <span class="post__category">• ${post.category}</span>
-              </div>
-              <p class="post__description">${post.description}</p>
-            </article>
-          `
-        )
-        .join("");
-    } catch (error) {
-      console.error(error);
-      container.textContent = "Не вдалося завантажити пости.";
+            function renderFilters() {
+                filtersContainer.innerHTML = ["Усі", ...categories]
+                    .map(
+                        (category, index) => `
+        ${index > 0 ? '<span class="posts__filter-separator">|</span>' : ""}
+        <button
+          class="posts__filter${category === activeCategory ? " is-active" : ""}"
+          type="button"
+          data-category="${category}"
+          aria-pressed="${category === activeCategory}"
+        >
+          ${category}
+        </button>
+      `
+                    )
+                    .join("");
+            }
+
+            function renderPostList() {
+                const filteredPosts =
+                    activeCategory === "Усі"
+                        ? posts
+                        : posts.filter((post) => post.category === activeCategory);
+
+                postsContainer.innerHTML = filteredPosts
+                    .map(
+                        (post) => `
+              <article class="post">
+                <h3 class="post__title">
+                  <span class="post__icon">${post.icon}</span>
+                  <a href="${post.url}">${post.title}</a>
+                </h3>
+                <div class="post__meta">
+                  <span class="post__date">${post.date}</span>
+                  <span class="post__time">• ${post.readTime}</span>
+                  <span class="post__category">• ${post.category}</span>
+                </div>
+                <p class="post__description">${post.description}</p>
+              </article>
+            `
+                    )
+                    .join("");
+            }
+
+            filtersContainer.addEventListener("click", (event) => {
+                const button = event.target.closest("[data-category]");
+                if (!button) return;
+
+                activeCategory = button.dataset.category;
+                renderFilters();
+                renderPostList();
+            });
+
+            renderFilters();
+            renderPostList();
+        } catch (error) {
+            console.error(error);
+            postsContainer.textContent = "Не вдалося завантажити пости.";
+        }
     }
-  }
 
-  renderPosts();
+    renderPosts();
 </script>
