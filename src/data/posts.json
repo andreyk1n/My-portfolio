@@ -1,5 +1,14 @@
 [
   {
+    "icon": "🔒",
+    "url": "wordpress-security-basics.html",
+    "title": "Як захистити WordPress-сайт: типові вразливості та базові заходи безпеки",
+    "date": "20 січня 2026",
+    "readTime": "6 хв",
+    "category": "WordPress",
+    "description": "Базові кроки для захисту WordPress-сайту: оновлення, керування доступами, безпечна робота з даними, HTTPS і резервні копії."
+  },
+  {
     "icon": "🔌",
     "url": "wordpress-plugin-from-scratch.html",
     "title": "Розробка плагіна для WordPress з нуля: від ідеї до першої версії",
