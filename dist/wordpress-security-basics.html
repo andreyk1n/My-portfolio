@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Як захистити WordPress-сайт: типові вразливості та базові заходи безпеки</title>
+    <meta name="description"
+        content="Практичні поради для захисту WordPress-сайту: оновлення ядра, тем і плагінів, керування доступами, безпечна робота з даними та резервні копії.">
+    <meta name="keywords"
+        content="безпека WordPress, захист WordPress-сайту, вразливості WordPress, безпека плагінів, резервна копія сайту, захист даних">
+    <meta name="author" content="Андрій Панасюк">
+
+    <!-- Open Graph (Facebook, LinkedIn) -->
+    <meta property="og:type" content="article">
+    <meta property="og:title"
+        content="Як захистити WordPress-сайт: типові вразливості та базові заходи безпеки">
+    <meta property="og:description"
+        content="Розглядаємо базові заходи безпеки WordPress: оновлення, права доступу, перевірку даних, HTTPS і резервне копіювання.">
+    <meta property="og:image" content="./images/blog/wordpress-security/wordpress-security.webp">
+    <meta property="og:url" content="https://yourwebsite.com/wordpress-security-basics.html">
+    <meta property="og:locale" content="uk_UA">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title"
+        content="Як захистити WordPress-сайт: базові заходи безпеки">
+    <meta name="twitter:description"
+        content="Оновлення, керування доступами, безпечна робота з даними та резервні копії — основа захисту WordPress-сайту.">
+    <meta name="twitter:image" content="./images/blog/wordpress-security/wordpress-security.webp">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicons/favicon-16x16.png">
+    <link rel="manifest" href="./images/favicons/site.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./images/favicons/android-chrome-192x192.png">
+    <link rel="mask-icon" href="./images/favicons/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.min.css">
+</head>
+
+<body>
+
+
+<div class="wrapper">
+    <header class="header">
+  <div class="header__container">
+    <a href="index.html" class="header__logo">
+      Andrii Panasiuk
+    </a>
+    <nav class="header__nav">
+      <a href="projects.html" class="header__link">Мої проєкти</a>
+      <a href="blog.html" class="header__link">Блог</a>
+      <a href="contacts.html" class="header__link">Контакти</a>
+    </nav>
+    <div class="header__burger">
+      <span></span>
+    </div>
+  </div>
+</header>
+
+    <div class="single">
+        <div class="single__container">
+            <h1>Як захистити WordPress-сайт: типові вразливості та базові заходи безпеки</h1>
+
+            <div class="breadcrumbs">
+                <a href="index.html">Головна</a> &gt;
+                <a href="blog.html">Блог</a> &gt;
+                <p>Безпека WordPress-сайту</p>
+            </div>
+
+            <img
+                class="single__img lazy"
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                data-src="./images/blog/wordpress-security-basics/wordpress-security-basics.png"
+                alt="Захист WordPress-сайту"
+            >
+
+            <p><strong>20 січня 2026 • WordPress • 7 хв читання</strong></p>
+
+            <p>
+                Про безпеку сайту часто згадують після першої проблеми: з’явилися невідомі користувачі, сайт почав
+                перенаправляти відвідувачів або перестав відкриватися. Більшість таких ситуацій простіше попередити,
+                якщо регулярно оновлювати сайт, обмежити доступи й мати перевірені резервні копії.
+            </p>
+
+            <p>
+                WordPress сам по собі не є «незахищеним». Ризик зазвичай зростає через застаріле програмне
+                забезпечення, слабкі паролі, зайві облікові записи або плагіни з невідомих джерел. Почніть із
+                базових заходів — вони допомагають зменшити кількість типових точок входу.
+            </p>
+
+            <h2>Оновлюйте WordPress, теми й плагіни</h2>
+
+            <p>
+                Оновлення часто містять виправлення безпеки. Якщо довго відкладати їх, сайт може залишитися
+                вразливим до проблем, які вже виправили в нових версіях. Перевіряйте оновлення WordPress, активної
+                теми та встановлених плагінів регулярно, а перед великими змінами створюйте резервну копію.
+            </p>
+
+            <p>
+                Не обов’язково тримати встановленим усе, що колись тестували. Видаліть плагіни й теми, якими не
+                користуєтеся: неактивне розширення теж може застаріти. Обирайте рішення, які підтримуються
+                розробниками та мають зрозумілу історію оновлень. WordPress також радить використовувати актуальні
+                версії ядра, тем і плагінів у
+                <a href="https://developer.wordpress.org/advanced-administration/security/"
+                   target="_blank" rel="noopener noreferrer">посібнику з безпеки WordPress</a>.
+            </p>
+
+            <h2>Перевірте облікові записи та права доступу</h2>
+
+            <p>
+                Кожен користувач має отримати лише ті права, які потрібні для його роботи. Автору статей зазвичай
+                не потрібен доступ адміністратора. Періодично переглядайте список облікових записів і видаляйте
+                доступи, якими більше не користуються.
+            </p>
+
+            <p>
+                Для адміністративних облікових записів використовуйте унікальні довгі паролі. Якщо хостинг або
+                плагін підтримує двофакторну автентифікацію, увімкніть її для адміністраторів. Так навіть у разі
+                витоку пароля одного фактора буде недостатньо для входу.
+            </p>
+
+            <h2>Ставтеся уважно до плагінів і тем</h2>
+
+            <p>
+                Завантажуйте розширення з офіційного каталогу WordPress або з перевірених сайтів розробників.
+                Уникайте «зламаних» платних тем і плагінів: у них можуть бути приховані скрипти або небезпечні
+                зміни, а оновлення й підтримка зазвичай недоступні.
+            </p>
+
+            <p>
+                Перед встановленням перевірте, чи сумісне розширення з вашою версією WordPress і чи оновлюється
+                воно. Якщо плагін давно не підтримується, пошукайте актуальну альтернативу або оцініть, чи справді
+                ця функція потрібна сайту.
+            </p>
+
+            <h2>Захищайте дані у власному коді</h2>
+
+            <p>
+                Якщо сайт має форми, власні поля чи кастомний плагін, не довіряйте даним, які надсилає браузер.
+                Перевіряйте, чи значення відповідає очікуваному формату, очищайте його перед збереженням і
+                екрануйте перед виведенням у HTML. Наприклад, текст і URL потребують різного опрацювання.
+            </p>
+
+            <p>
+                Для дій у панелі керування використовуйте перевірку прав користувача та nonce WordPress. Важливо
+                пам’ятати: nonce допомагає захиститися від підроблених запитів, але сам по собі не замінює
+                перевірку дозволів. У документації WordPress є окремі рекомендації щодо
+                <a href="https://developer.wordpress.org/apis/security/"
+                   target="_blank" rel="noopener noreferrer">перевірки, очищення та безпечного виведення даних</a>.
+            </p>
+
+            <h2>Підготуйте резервні копії та спосіб відновлення</h2>
+
+            <p>
+                Резервна копія потрібна не лише на випадок атаки. Вона допоможе відновити сайт після невдалого
+                оновлення, помилки під час редагування або збою хостингу. Копіюйте і файли сайту, і базу даних,
+                зберігайте копії окремо від основного сервера та перевіряйте, що з них справді можна відновити сайт.
+            </p>
+
+            <p>
+                Частота копіювання залежить від того, як часто змінюється сайт. Для активного магазину чи видання
+                потрібні частіші копії, ніж для сайту-візитки, який рідко оновлюють. Рекомендації щодо резервування
+                наведені в
+                <a href="https://developer.wordpress.org/advanced-administration/security/backup/"
+                   target="_blank" rel="noopener noreferrer">посібнику WordPress з резервних копій</a>.
+            </p>
+
+            <h2>Не забувайте про хостинг і з’єднання</h2>
+
+            <p>
+                Використовуйте HTTPS для всього сайту, зокрема для входу в адміністративну панель. Це захищає
+                передавання даних між браузером і сервером. Також оновлюйте PHP до версії, яку підтримують ваші
+                WordPress, тема та плагіни, і звертайтеся до хостингу, якщо не впевнені в налаштуваннях сервера.
+            </p>
+
+            <p>
+                Не змінюйте дозволи файлів навмання й не встановлюйте однакові широкі права на всю папку сайту.
+                Неправильні налаштування можуть відкрити файли для запису або зламати оновлення. Якщо потрібно
+                змінити дозволи, спершу зробіть копію та звіртеся з
+                <a href="https://developer.wordpress.org/advanced-administration/server/file-permissions/"
+                   target="_blank" rel="noopener noreferrer">рекомендаціями WordPress щодо дозволів файлів</a>
+                або попросіть хостинг перевірити конфігурацію.
+            </p>
+
+            <h2>Безпека — це регулярний процес</h2>
+
+            <p>
+                Почніть з простого: оновіть сайт, перегляньте права користувачів, видаліть непотрібні розширення,
+                увімкніть HTTPS і переконайтеся, що резервну копію можна відновити. Ці кроки не гарантують, що
+                проблем ніколи не буде, але допоможуть зменшити ризик і швидше повернути сайт до роботи, якщо
+                щось станеться.
+            </p>
+        </div>
+    </div>
+
+    <section class="posts">
+  <div class="posts__container">
+    <h2 class="posts__title">Нещодавні публікації</h2>
+    <div class="posts__list" id="recent-posts"></div>
+    <a href="blog.html" class="posts__more">Дивитись усі пости →</a>
+  </div>
+</section>
+
+<script>
+  async function renderRecentPosts() {
+    const container = document.querySelector("#recent-posts");
+
+    try {
+      const response = await fetch("./data/posts.json");
+
+      if (!response.ok) {
+        throw new Error(`Не вдалося завантажити posts.json: ${response.status}`);
+      }
+
+      const posts = await response.json();
+
+      const currentSlug = decodeURIComponent(
+        window.location.pathname.split("/").pop()
+      );
+
+      const recentPosts = posts
+        .filter((post) => {
+          const postSlug = decodeURIComponent(
+            post.url.split("/").pop().split("?")[0]
+          );
+
+          return postSlug !== currentSlug;
+        })
+        .sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO))
+        .slice(0, 3);
+
+      container.innerHTML = recentPosts
+        .map(
+          (post) => `
+            <article class="post">
+              <h3 class="post__title">
+                <span class="post__icon">${post.icon}</span>
+                <a href="${post.url}">${post.title}</a>
+              </h3>
+              <div class="post__meta">
+                <span class="post__date">${post.date}</span>
+                <span class="post__time">• ${post.readTime}</span>
+                <span class="post__category">• ${post.category}</span>
+              </div>
+              <p class="post__description">${post.description}</p>
+            </article>
+          `
+        )
+        .join("");
+    } catch (error) {
+      console.error(error);
+      container.textContent = "Не вдалося завантажити публікації.";
+    }
+  }
+
+  renderRecentPosts();
+</script>
+</div>
+
+
+<footer class="footer">
+  <div class="footer__container">
+    <a href="index.html" class="header__logo">
+      © Andrii Panasiuk
+    </a>
+    <nav class="footer__nav">
+      <a href="projects.html" class="footer__link">Мої проєкти</a>
+      <a href="blog.html" class="footer__link">Блог</a>
+      <a href="contacts.html" class="footer__link">Контакти</a>
+    </nav>
+  </div>
+  </а>
+  <script src="js/functions/lazyImg.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelector('.wrapper').classList.add('loaded');
+      }, 2500);
+    });
+  </script>
+  </body>
+
+  </html>
