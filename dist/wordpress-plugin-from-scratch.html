@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Як UI/UX-дизайн збільшує прибуток: покращуємо користувацький досвід для зростання бізнесу</title>
+    <meta name="description"
+        content="Дізнайтесь, як якісний UI/UX-дизайн допомагає збільшити прибуток бізнесу. Оптимізація конверсії, зниження відмов, покращення лояльності клієнтів – усе про ефективність UX у цьому матеріалі.">
+    <meta name="keywords"
+        content="UI/UX-дизайн, користувацький досвід, збільшення прибутку, веб-дизайн, оптимізація конверсії, лояльність клієнтів">
+    <meta name="author" content="Андрій Панасюк">
+
+    <!-- Open Graph (Facebook, LinkedIn) -->
+    <meta property="og:type" content="article">
+    <meta property="og:title"
+        content="Як UI/UX-дизайн збільшує прибуток: покращуємо користувацький досвід для зростання бізнесу">
+    <meta property="og:description"
+        content="UI/UX-дизайн впливає на успіх компанії. Дізнайтесь, як покращення користувацького досвіду може підвищити конверсію, знизити відмови та стимулювати продажі.">
+    <meta property="og:image" content="./images/blog/ui-ux/ui-ux-preview-2.png">
+    <meta property="og:url" content="https://yourwebsite.com/blog/ui-ux-profit">
+    <meta property="og:locale" content="uk_UA">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Як UI/UX-дизайн збільшує прибуток">
+    <meta name="twitter:description"
+        content="Гарний UX може підвищити конверсію на 200-400%! Дізнайтесь, як оптимізувати дизайн для зростання бізнесу.">
+    <meta name="twitter:image" content="./images/blog/ui-ux/ui-ux-preview-2.png">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicons/favicon-16x16.png">
+    <link rel="manifest" href="./images/favicons/site.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./images/favicons/android-chrome-192x192.png">
+    <link rel="mask-icon" href="./images/favicons/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.min.css">
+</head>
+
+<body>
+
+
+<div class="wrapper">
+    <header class="header">
+  <div class="header__container">
+    <a href="index.html" class="header__logo">
+      Andrii Panasiuk
+    </a>
+    <nav class="header__nav">
+      <a href="projects.html" class="header__link">Мої проєкти</a>
+      <a href="blog.html" class="header__link">Блог</a>
+      <a href="contacts.html" class="header__link">Контакти</a>
+    </nav>
+    <div class="header__burger">
+      <span></span>
+    </div>
+  </div>
+</header>
+
+    <div class="single">
+        <div class="single__container">
+            <h1>Розробка плагіна для WordPress з нуля: від ідеї до першої версії</h1>
+
+            <div class="breadcrumbs">
+                <a href="index.html">Головна</a> &gt;
+                <a href="blog.html">Блог</a> &gt;
+                <p>Розробка плагіна для WordPress</p>
+            </div>
+
+            <img
+                class="single__img lazy"
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                data-src="./images/blog/wordpress-plugin/wordpress-plugin.webp"
+                alt="Розробка плагіна для WordPress"
+            >
+
+            <p class="single__meta">8 січня 2026 • WordPress • 7 хв читання</p>
+
+            <p>
+                Плагін варто створювати тоді, коли задача виходить за межі налаштувань теми або кількох рядків у
+                <code>functions.php</code>. Наприклад, потрібно додати на сайт власний тип записів, форму з особливою
+                логікою чи налаштування, якими користуватиметься редактор.
+            </p>
+
+            <p>
+                Окремий плагін дає цій функціональності власне місце. Його можна вимкнути, оновлювати й переносити між
+                сайтами незалежно від теми. Почати краще з невеликої версії, яка вирішує одну конкретну задачу.
+            </p>
+
+            <h2>Спершу визначте межі задачі</h2>
+
+            <p>
+                Уявімо, що потрібен блок контактної інформації, який редактор зможе додавати до сторінок. До написання
+                коду варто відповісти на кілька практичних запитань: які саме дані вводитиме редактор, де вони мають
+                з’явитися на сайті та що має статися, якщо плагін вимкнути.
+            </p>
+
+            <p>
+                Ці відповіді допоможуть не перетворити першу версію на набір функцій «про всяк випадок». Якщо зараз
+                потрібен лише блок на сторінках, не обов’язково одразу додавати віджети, окремий API та десятки
+                параметрів.
+            </p>
+
+            <h2>Створіть структуру плагіна</h2>
+
+            <p>
+                У папці <code>wp-content/plugins</code> створіть каталог, наприклад <code>contact-details</code>.
+                Усередині достатньо одного основного файла:
+            </p>
+
+            <pre><code>contact-details/
+└── contact-details.php</code></pre>
+
+            <p>
+                На початку файла розмістіть заголовок, за яким WordPress розпізнає плагін:
+            </p>
+
+            <pre><code>&lt;?php
+/**
+ * Plugin Name: Contact Details
+ * Description: Додає блок контактної інформації на сторінки сайту.
+ * Version: 1.0.0
+ * Author: Андрій Панасюк
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}</code></pre>
+
+            <p>
+                Перевірка <code>ABSPATH</code> не дозволяє запускати файл напряму поза WordPress. Після збереження
+                плагін з’явиться в розділі «Плагіни» в адміністративній панелі, і його можна буде активувати.
+            </p>
+
+            <p>
+                Поки що весь код може залишатися в одному файлі. Коли з’являться окремі стилі, скрипти чи складніша
+                логіка, їх зручно винести в папки <code>assets</code>, <code>includes</code> або <code>admin</code>.
+                Ділити код наперед на багато файлів не потрібно.
+            </p>
+
+            <h2>Додайте функціональність через shortcode</h2>
+
+            <p>
+                Для першої версії контактний блок можна виводити за допомогою shortcode. Додайте до
+                <code>contact-details.php</code>:
+            </p>
+
+            <pre><code>function contact_details_shortcode() {
+    return '&lt;div class="contact-details"&gt;
+        &lt;p&gt;Зв’яжіться з нами: &lt;a href="mailto:hello@example.com"&gt;hello@example.com&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;';
+}
+
+add_shortcode( 'contact_details', 'contact_details_shortcode' );</code></pre>
+
+            <p>
+                Тепер редактор може вставити <code>[contact_details]</code> у вміст сторінки, і WordPress відобразить
+                блок на її місці.
+            </p>
+
+            <p>
+                Якщо плагін має виводити дані, введені користувачем, їх потрібно перевіряти й безпечно екранувати
+                перед показом. Наприклад, текст зазвичай виводять через <code>esc_html()</code>, а адресу посилання —
+                через <code>esc_url()</code>. Це допомагає не трактувати введений вміст як HTML або скрипт.
+            </p>
+
+            <p>
+                Також варто використовувати унікальний префікс у назвах функцій, класів і налаштувань. У прикладі
+                назви починаються з <code>contact_details</code>. Це зменшує ризик конфліктів з іншими плагінами чи
+                темою.
+            </p>
+
+            <h2>Налаштування — лише коли вони потрібні</h2>
+
+            <p>
+                Якщо редактор має самостійно змінювати адресу електронної пошти, її не варто залишати в коді.
+                Наступним кроком може бути поле в адміністративній панелі, де адресу можна зберегти як налаштування
+                WordPress.
+            </p>
+
+            <p>
+                Перед збереженням значення перевіряють і очищають відповідно до його типу. Для email можна
+                використати <code>sanitize_email()</code>, а під час показу — <code>esc_attr()</code> або
+                <code>esc_html()</code>, залежно від контексту. Перевірка вхідних даних і безпечне виведення
+                розв’язують різні задачі.
+            </p>
+
+            <p>
+                Не поспішайте додавати панель налаштувань, якщо значення змінюється лише розробником і це відбувається
+                рідко. Кожне поле збільшує кількість станів, які потрібно підтримувати й перевіряти.
+            </p>
+
+            <h2>Перевірте плагін на сайті</h2>
+
+            <p>
+                Після активації перевірте shortcode на тестовій сторінці. Переконайтеся, що блок відображається в
+                потрібному місці, посилання працює, а сторінка не отримала помилок PHP. Якщо плагін містить
+                налаштування, перевірте їх збереження та поведінку з порожніми чи некоректними значеннями.
+            </p>
+
+            <p>
+                Окремо перевірте, що станеться після вимкнення плагіна. Для shortcode текст може залишитися на
+                сторінці як <code>[contact_details]</code>, бо його обробник більше не зареєстрований. Це очікувана
+                поведінка, але її варто врахувати, якщо плагін використовуватиметься на багатьох сторінках.
+            </p>
+
+            <p>
+                На цьому першу версію можна вважати готовою, якщо вона розв’язує визначену задачу, не створює помилок
+                і зрозуміла людині, яка буде нею користуватися.
+            </p>
+
+            <h2>З чого продовжити</h2>
+
+            <p>
+                Наступні кроки залежать від того, як розвиватиметься функціональність. Для невеликого блока можуть
+                знадобитися стилі, поле налаштувань або підтримка кількох способів виведення. Для плагіна, який
+                планується поширювати на різних сайтах, знадобляться документація, перевірка сумісності та зрозумілий
+                процес оновлення.
+            </p>
+
+            <p>
+                Головне — додавати ці речі у відповідь на реальну потребу. Так плагін залишається простим для
+                підтримки, а кожна нова можливість має зрозумілу користь.
+            </p>
+        </div>
+    </div>
+
+    <section class="posts">
+  <div class="posts__container">
+    <h2 class="posts__title">Нещодавні публікації</h2>
+    <div class="posts__list" id="recent-posts"></div>
+    <a href="blog.html" class="posts__more">Дивитись усі пости →</a>
+  </div>
+</section>
+
+<script>
+  async function renderRecentPosts() {
+    const container = document.querySelector("#recent-posts");
+
+    try {
+      const response = await fetch("./data/posts.json");
+
+      if (!response.ok) {
+        throw new Error(`Не вдалося завантажити posts.json: ${response.status}`);
+      }
+
+      const posts = await response.json();
+
+      const currentSlug = decodeURIComponent(
+        window.location.pathname.split("/").pop()
+      );
+
+      const recentPosts = posts
+        .filter((post) => {
+          const postSlug = decodeURIComponent(
+            post.url.split("/").pop().split("?")[0]
+          );
+
+          return postSlug !== currentSlug;
+        })
+        .sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO))
+        .slice(0, 3);
+
+      container.innerHTML = recentPosts
+        .map(
+          (post) => `
+            <article class="post">
+              <h3 class="post__title">
+                <span class="post__icon">${post.icon}</span>
+                <a href="${post.url}">${post.title}</a>
+              </h3>
+              <div class="post__meta">
+                <span class="post__date">${post.date}</span>
+                <span class="post__time">• ${post.readTime}</span>
+                <span class="post__category">• ${post.category}</span>
+              </div>
+              <p class="post__description">${post.description}</p>
+            </article>
+          `
+        )
+        .join("");
+    } catch (error) {
+      console.error(error);
+      container.textContent = "Не вдалося завантажити публікації.";
+    }
+  }
+
+  renderRecentPosts();
+</script>
+</div>
+
+
+<footer class="footer">
+  <div class="footer__container">
+    <a href="index.html" class="header__logo">
+      © Andrii Panasiuk
+    </a>
+    <nav class="footer__nav">
+      <a href="projects.html" class="footer__link">Мої проєкти</a>
+      <a href="blog.html" class="footer__link">Блог</a>
+      <a href="contacts.html" class="footer__link">Контакти</a>
+    </nav>
+  </div>
+  </а>
+  <script src="js/functions/lazyImg.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelector('.wrapper').classList.add('loaded');
+      }, 2500);
+    });
+  </script>
+  </body>
+
+  </html>
