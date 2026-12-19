@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Внутрішня перелінковка: як допомогти відвідувачам знаходити потрібні сторінки</title>
+    <meta name="description"
+        content="Як побудувати внутрішню перелінковку, щоб відвідувачам було легше знаходити пов’язані матеріали, а важливі сторінки не губилися на сайті.">
+    <meta name="keywords"
+        content="внутрішня перелінковка, внутрішні посилання сайту, структура сайту, навігація сайту, оптимізація сайту, SEO">
+    <meta name="author" content="Андрій Панасюк">
+
+    <!-- Open Graph (Facebook, LinkedIn) -->
+    <meta property="og:type" content="article">
+    <meta property="og:title"
+        content="Внутрішня перелінковка: як допомогти відвідувачам знаходити потрібні сторінки">
+    <meta property="og:description"
+        content="Як додавати доречні внутрішні посилання, пов’язувати матеріали та перевіряти переходи на сайті.">
+    <meta property="og:image" content="./images/blog/internal-linking/internal-linking.jpg">
+    <meta property="og:url" content="">
+    <meta property="og:locale" content="uk_UA">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title"
+        content="Внутрішня перелінковка: як допомогти відвідувачам знаходити потрібні сторінки">
+    <meta name="twitter:description"
+        content="Практичні поради з внутрішніх посилань, навігації та зв’язків між сторінками сайту.">
+    <meta name="twitter:image" content="./images/blog/internal-linking/internal-linking.jpg">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicons/favicon-16x16.png">
+    <link rel="manifest" href="./images/favicons/site.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./images/favicons/android-chrome-192x192.png">
+    <link rel="mask-icon" href="./images/favicons/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.min.css">
+</head>
+
+<body>
+
+
+<div class="wrapper">
+    <header class="header">
+  <div class="header__container">
+    <a href="index.html" class="header__logo">
+      Andrii Panasiuk
+    </a>
+    <nav class="header__nav">
+      <a href="projects.html" class="header__link">Мої проєкти</a>
+      <a href="blog.html" class="header__link">Блог</a>
+      <a href="contacts.html" class="header__link">Контакти</a>
+    </nav>
+    <div class="header__burger">
+      <span></span>
+    </div>
+  </div>
+</header>
+
+    <div class="single">
+        <div class="single__container">
+            <h1>Внутрішня перелінковка: як допомогти відвідувачам знаходити потрібні сторінки</h1>
+
+            <div class="breadcrumbs">
+                <a href="index.html">Головна</a> &gt;
+                <a href="blog.html">Блог</a> &gt;
+                <p>Внутрішня перелінковка</p>
+            </div>
+
+            <img
+                class="single__img lazy"
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                data-src="./images/blog/internal-linking/internal-linking-preview.webp"
+                alt="Внутрішня перелінковка між сторінками сайту"
+            >
+
+            <p class="single__meta">6 вересня 2026 • Оптимізація • 6 хв читання</p>
+
+            <p>
+                На сайті може бути багато корисних сторінок, але відвідувач не завжди знає, де їх шукати. Внутрішні
+                посилання допомагають переходити між пов’язаними матеріалами й знаходити наступну потрібну
+                інформацію без зайвих пошуків.
+            </p>
+
+            <p>
+                Перелінковка — це посилання з однієї сторінки сайту на іншу. Вона допомагає читачам зорієнтуватися
+                в матеріалах, а пошуковим системам — знаходити сторінки та розуміти, як вони пов’язані між собою.
+                Найкраще вона працює тоді, коли посилання справді корисне в контексті тексту.
+            </p>
+
+            <h2>Почніть із маршруту відвідувача</h2>
+
+            <p>
+                Перш ніж додавати посилання, подумайте, що людина може захотіти зробити або дізнатися після
+                прочитання сторінки. У статті про створення сайту доречним буде перехід до матеріалу про вибір
+                домену чи хостингу. На сторінці послуги — посилання на приклади робіт або відповіді на часті
+                запитання.
+            </p>
+
+            <p>
+                Корисне посилання відповідає на природне запитання читача: «Що мені варто подивитися далі?». Якщо
+                сторінка не продовжує тему й не допомагає зробити наступний крок, додавати її лише заради кількості
+                посилань не потрібно.
+            </p>
+
+            <h2>Обирайте зрозумілий текст посилання</h2>
+
+            <p>
+                Текст посилання має підказувати, куди саме воно веде. Формулювання на кшталт «читайте тут» або
+                «детальніше» не пояснюють призначення сторінки, особливо коли людина переглядає матеріал побіжно.
+            </p>
+
+            <p>
+                Краще написати конкретно: «як обрати хостинг для WordPress» або «переглянути приклади розроблених
+                сайтів». Текст має звучати природно й точно відповідати вмісту сторінки, на яку веде посилання.
+            </p>
+
+            <p>
+                Не потрібно механічно повторювати однаковий ключовий запит у кожному посиланні. Важливіше, щоб
+                читач розумів, що побачить після переходу, а формулювання вписувалося в речення.
+            </p>
+
+            <h2>Посилайтеся на важливі сторінки</h2>
+
+            <p>
+                Подивіться, які сторінки мають найбільше значення для сайту: основні послуги, категорії,
+                інструкції або матеріали, з яких зазвичай починається знайомство з темою. Переконайтеся, що до них
+                можна перейти з доречних сторінок, а не лише через меню чи пошук.
+            </p>
+
+            <p>
+                Сторінка, на яку не веде жодне внутрішнє посилання, може бути складнішою для відвідувачів і
+                пошукових систем. Перевірте, чи є для неї природне місце в структурі сайту: у тематичній статті,
+                категорії або блоці з пов’язаними матеріалами.
+            </p>
+
+            <p>
+                Водночас не варто вести на кожну сторінку з усіх інших. Це ускладнює навігацію й робить посилання
+                менш корисними. Краще будувати зв’язки між матеріалами, які справді доповнюють один одного.
+            </p>
+
+            <h2>Додавайте посилання в потрібному місці</h2>
+
+            <p>
+                Внутрішнє посилання доречне там, де воно допомагає краще зрозуміти поточну тему або продовжити
+                роботу. Воно може бути частиною основного тексту, списку корисних матеріалів, навігаційного меню чи
+                блоку схожих статей.
+            </p>
+
+            <p>
+                Не варто вставляти довгий список посилань у середину абзацу, якщо він перериває думку. Якщо матеріалів
+                справді багато, згрупуйте їх за темами або розмістіть окремим блоком наприкінці сторінки.
+            </p>
+
+            <h2>Перевіряйте посилання після змін</h2>
+
+            <p>
+                Коли сторінки переміщують або видаляють, внутрішні посилання можуть перестати працювати. Періодично
+                перевіряйте важливі переходи, особливо після оновлення структури сайту, зміни адрес або об’єднання
+                матеріалів.
+            </p>
+
+            <p>
+                Якщо адресу сторінки змінили, оновіть посилання на неї в інших матеріалах. Перенаправлення допоможе
+                людям, які переходять зі старої адреси, але актуальне пряме посилання простіше для читача й
+                підтримки сайту.
+            </p>
+
+            <h2>Як підтримувати перелінковку</h2>
+
+            <p>
+                Зручно додавати внутрішні посилання під час підготовки нового матеріалу: знайти вже опубліковані
+                сторінки, які його доповнюють, і перевірити, з яких із них доречно послатися на нову статтю.
+                Так зв’язки між матеріалами формуються поступово.
+            </p>
+
+            <p>
+                Для наявного сайту почніть із найважливіших сторінок і найбільш відвідуваних матеріалів. Перевірте,
+                чи зрозумілі тексти посилань, чи працюють переходи та чи допомагають вони читачеві рухатися далі.
+                Не обов’язково змінювати все одразу.
+            </p>
+
+            <p>
+                Добре продумана внутрішня перелінковка робить сайт зрозумілішим і полегшує пошук потрібної
+                інформації. Кожне посилання має бути там, де воно допомагає людині зробити наступний крок.
+            </p>
+        </div>
+    </div>
+
+    <section class="posts">
+  <div class="posts__container">
+    <h2 class="posts__title">Нещодавні публікації</h2>
+    <div class="posts__list" id="recent-posts"></div>
+    <a href="blog.html" class="posts__more">Дивитись усі пости →</a>
+  </div>
+</section>
+
+<script>
+  async function renderRecentPosts() {
+    const container = document.querySelector("#recent-posts");
+
+    try {
+      const response = await fetch("./data/posts.json");
+
+      if (!response.ok) {
+        throw new Error(`Не вдалося завантажити posts.json: ${response.status}`);
+      }
+
+      const posts = await response.json();
+
+      const currentSlug = decodeURIComponent(
+        window.location.pathname.split("/").pop()
+      );
+
+      const recentPosts = posts
+        .filter((post) => {
+          const postSlug = decodeURIComponent(
+            post.url.split("/").pop().split("?")[0]
+          );
+
+          return postSlug !== currentSlug;
+        })
+        .sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO))
+        .slice(0, 3);
+
+      container.innerHTML = recentPosts
+        .map(
+          (post) => `
+            <article class="post">
+              <h3 class="post__title">
+                <span class="post__icon">${post.icon}</span>
+                <a href="${post.url}">${post.title}</a>
+              </h3>
+              <div class="post__meta">
+                <span class="post__date">${post.date}</span>
+                <span class="post__time">• ${post.readTime}</span>
+                <span class="post__category">• ${post.category}</span>
+              </div>
+              <p class="post__description">${post.description}</p>
+            </article>
+          `
+        )
+        .join("");
+    } catch (error) {
+      console.error(error);
+      container.textContent = "Не вдалося завантажити публікації.";
+    }
+  }
+
+  renderRecentPosts();
+</script>
+</div>
+
+
+<footer class="footer">
+  <div class="footer__container">
+    <a href="index.html" class="header__logo">
+      © Andrii Panasiuk
+    </a>
+    <nav class="footer__nav">
+      <a href="projects.html" class="footer__link">Мої проєкти</a>
+      <a href="blog.html" class="footer__link">Блог</a>
+      <a href="contacts.html" class="footer__link">Контакти</a>
+    </nav>
+  </div>
+  </а>
+  <script src="js/functions/lazyImg.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelector('.wrapper').classList.add('loaded');
+      }, 2500);
+    });
+  </script>
+  </body>
+
+  </html>
