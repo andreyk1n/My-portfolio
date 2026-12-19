@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI для перевірки коду: як знаходити помилки й оцінювати пропозиції інструмента</title>
+    <meta name="description"
+        content="Як попросити AI перевірити код, оцінити запропоноване виправлення та переконатися, що зміни працюють у контексті проєкту.">
+    <meta name="keywords"
+        content="AI для перевірки коду, перевірка коду за допомогою AI, пошук помилок у коді, виправлення коду AI, аналіз коду, інструменти AI для розробників">
+    <meta name="author" content="Андрій Панасюк">
+
+    <!-- Open Graph (Facebook, LinkedIn) -->
+    <meta property="og:type" content="article">
+    <meta property="og:title"
+        content="AI для перевірки коду: як знаходити помилки й оцінювати пропозиції інструмента">
+    <meta property="og:description"
+        content="Як використовувати AI для пошуку помилок у коді, перевіряти запропоновані виправлення та тестувати зміни.">
+    <meta property="og:image" content="./images/blog/ai-code-review/ai-code-review.jpg">
+    <meta property="og:url" content="">
+    <meta property="og:locale" content="uk_UA">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title"
+        content="AI для перевірки коду: як знаходити помилки й оцінювати пропозиції">
+    <meta name="twitter:description"
+        content="Як оцінити відповідь AI, перевірити запропоноване виправлення та переконатися, що зміни працюють.">
+    <meta name="twitter:image" content="./images/blog/ai-code-review/ai-code-review.jpg">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicons/favicon-16x16.png">
+    <link rel="manifest" href="./images/favicons/site.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./images/favicons/android-chrome-192x192.png">
+    <link rel="mask-icon" href="./images/favicons/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.min.css">
+</head>
+
+<body>
+
+
+<div class="wrapper">
+    <header class="header">
+  <div class="header__container">
+    <a href="index.html" class="header__logo">
+      Andrii Panasiuk
+    </a>
+    <nav class="header__nav">
+      <a href="projects.html" class="header__link">Мої проєкти</a>
+      <a href="blog.html" class="header__link">Блог</a>
+      <a href="contacts.html" class="header__link">Контакти</a>
+    </nav>
+    <div class="header__burger">
+      <span></span>
+    </div>
+  </div>
+</header>
+
+    <div class="single">
+        <div class="single__container">
+            <h1>ШІ для перевірки коду: як знаходити помилки й оцінювати пропозиції інструмента</h1>
+
+            <div class="breadcrumbs">
+                <a href="index.html">Головна</a> &gt;
+                <a href="blog.html">Блог</a> &gt;
+                <p>ШІ для перевірки коду</p>
+            </div>
+
+            <img
+                class="single__img lazy"
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                data-src="./images/blog/ai-code-review/ai-code-review-preview.jpg"
+                alt="ШІ для перевірки коду"
+            >
+
+            <p class="single__meta">27 лютого 2026 • AI</p>
+
+            <p>
+                ШІ може допомогти під час перевірки коду: знайти підозріле місце, пояснити помилку або запропонувати
+                варіант виправлення. Це зручно, коли потрібно швидко розібратися в незнайомій ділянці проєкту чи
+                перевірити власне припущення.
+            </p>
+
+            <p>
+                Але відповідь інструмента — це пропозиція, а не підтвердження, що код правильний. ШІ може не знати
+                всіх вимог проєкту, неправильно зрозуміти контекст або запропонувати зміни, які виправляють один
+                випадок і створюють проблему в іншому.
+            </p>
+
+            <h2>Як попросити AI перевірити код</h2>
+
+            <p>
+                Щоб отримати корисну відповідь, передайте інструменту не лише фрагмент коду, а й контекст: що ця
+                частина має робити, за яких умов виникає проблема та що вже перевіряли. Якщо є повідомлення про
+                помилку або приклад неочікуваної поведінки, додайте його до запиту.
+            </p>
+
+            <p>
+                Наприклад, замість загального «перевір цей код» можна попросити знайти можливі помилки в обробці
+                порожнього значення, пояснити причину й запропонувати мінімальну зміну. Так відповідь буде
+                конкретнішою, а її легше буде перевірити.
+            </p>
+
+            <p>
+                Якщо код залежить від конкретного фреймворку, бібліотеки або версії мови, вкажіть це. Без такої
+                інформації ШІ може запропонувати синтаксис чи метод, яких у вашому проєкті немає.
+            </p>
+
+            <h2>Попросіть пояснити знайдену помилку</h2>
+
+            <p>
+                Не обмежуйтеся готовим виправленням. Попросіть показати, в якому сценарії виникає проблема, чому
+                поточна логіка працює неправильно та як запропонована зміна це виправляє.
+            </p>
+
+            <p>
+                Якщо пояснення не пов’язує конкретну умову з конкретним результатом, варто попросити приклад вхідних
+                даних і очікуваний результат. Це допоможе відрізнити реальну помилку від припущення інструмента.
+            </p>
+
+            <h2>Як оцінити пропозицію</h2>
+
+            <p>
+                Спочатку перевірте, чи відповідає зміна вимогам задачі. Потім подивіться, чи не змінює вона поведінку
+                інших частин програми, як обробляє крайові випадки та чи відповідає стилю й домовленостям проєкту.
+            </p>
+
+            <p>
+                Звертайте увагу на масштаб змін. Якщо для виправлення невеликої помилки ШІ переписує кілька файлів,
+                додає залежності або змінює структуру програми, попросіть пояснити, навіщо це потрібно. Для першого
+                кроку зазвичай простіше оцінити невелику й обмежену зміну.
+            </p>
+
+            <p>
+                Також перевірте назви змінних і функцій, типи даних, перевірку вхідних значень та обробку помилок.
+                Код може виглядати переконливо, але не враховувати особливості саме вашої системи.
+            </p>
+
+            <h2>Перевірте зміну на практиці</h2>
+
+            <p>
+                Після внесення виправлення запустіть проєкт і перевірте сценарій, у якому виникала проблема.
+                Переконайтеся, що результат відповідає очікуваному, а пов’язана функціональність працює як раніше.
+                Якщо в проєкті є автоматичні перевірки, запустіть ті, що стосуються зміненого коду.
+            </p>
+
+            <p>
+                Для складнішої логіки корисно перевірити не лише типовий випадок, а й межові значення: порожній рядок,
+                відсутні дані, неочікуваний формат або помилку під час запиту. Які саме випадки важливі, залежить від
+                задачі.
+            </p>
+
+            <p>
+                Якщо не можете пояснити, що саме змінилося і чому виправлення працює, поки не варто вважати його
+                завершеним. Попросіть ШІ пройтися по зміні крок за кроком або розгляньте її разом із людиною, яка
+                знає проєкт.
+            </p>
+
+            <h2>Використовуйте ШІ як помічника</h2>
+
+            <p>
+                ШІ добре підходить для першого аналізу, пошуку можливих причин помилки та пояснення незнайомого коду.
+                Він може допомогти швидше сформулювати гіпотезу, але відповідальність за зміни в проєкті залишається
+                за розробником.
+            </p>
+
+            <p>
+                Найкраще сприймати відповідь як версію, яку потрібно перевірити: зіставити з вимогами, оцінити вплив
+                на решту коду й підтвердити результат на практиці. Тоді інструмент допомагає в роботі, а не підміняє
+                розуміння того, що відбувається в програмі.
+            </p>
+        </div>
+    </div>
+
+    <section class="posts">
+  <div class="posts__container">
+    <h2 class="posts__title">Нещодавні публікації</h2>
+    <div class="posts__list" id="recent-posts"></div>
+    <a href="blog.html" class="posts__more">Дивитись усі пости →</a>
+  </div>
+</section>
+
+<script>
+  async function renderRecentPosts() {
+    const container = document.querySelector("#recent-posts");
+
+    try {
+      const response = await fetch("./data/posts.json");
+
+      if (!response.ok) {
+        throw new Error(`Не вдалося завантажити posts.json: ${response.status}`);
+      }
+
+      const posts = await response.json();
+
+      const currentSlug = decodeURIComponent(
+        window.location.pathname.split("/").pop()
+      );
+
+      const recentPosts = posts
+        .filter((post) => {
+          const postSlug = decodeURIComponent(
+            post.url.split("/").pop().split("?")[0]
+          );
+
+          return postSlug !== currentSlug;
+        })
+        .sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO))
+        .slice(0, 3);
+
+      container.innerHTML = recentPosts
+        .map(
+          (post) => `
+            <article class="post">
+              <h3 class="post__title">
+                <span class="post__icon">${post.icon}</span>
+                <a href="${post.url}">${post.title}</a>
+              </h3>
+              <div class="post__meta">
+                <span class="post__date">${post.date}</span>
+                <span class="post__time">• ${post.readTime}</span>
+                <span class="post__category">• ${post.category}</span>
+              </div>
+              <p class="post__description">${post.description}</p>
+            </article>
+          `
+        )
+        .join("");
+    } catch (error) {
+      console.error(error);
+      container.textContent = "Не вдалося завантажити публікації.";
+    }
+  }
+
+  renderRecentPosts();
+</script>
+</div>
+
+
+<footer class="footer">
+  <div class="footer__container">
+    <a href="index.html" class="header__logo">
+      © Andrii Panasiuk
+    </a>
+    <nav class="footer__nav">
+      <a href="projects.html" class="footer__link">Мої проєкти</a>
+      <a href="blog.html" class="footer__link">Блог</a>
+      <a href="contacts.html" class="footer__link">Контакти</a>
+    </nav>
+  </div>
+  </а>
+  <script src="js/functions/lazyImg.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelector('.wrapper').classList.add('loaded');
+      }, 2500);
+    });
+  </script>
+  </body>
+
+  </html>
